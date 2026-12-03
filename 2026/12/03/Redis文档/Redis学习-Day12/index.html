@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Redis学习-Day12 | Yuisuki&#39;s home</title>
+    <meta name="author" content="Yuisuki521" />
+    <meta name="description" content="Love, games, and anime" />
+    <meta name="keywords" content="Love, games, and anime" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="https://github.com/Yuisuki521/BlogImgs/blob/main/avatar.jpg?raw=true" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 8.0.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>YUISUKI&#39;S HOME</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+        <a href="/categories/study">
+            <i class="fa-solid fa-book-open fa-fw"></i>
+            <span>&ensp;学习</span>
+        </a>
+        
+        <a href="/categories/life">
+            <i class="fa-solid fa-coffee fa-fw"></i>
+            <span>&ensp;生活</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;YUISUKI&#39;S HOME</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+                <a href="/categories/study">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-book-open fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">学习</div>
+                    </div>
+                </a>
+                
+                <a href="/categories/life">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-coffee fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">生活</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Redis学习-Day12</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/3
+        </span>
+        
+        <span class="category">
+            <a href="/categories/study/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                学习
+            </a>
+        </span>
+        
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <h1 id="Redis消息队列实现异步秒杀"><a href="#Redis消息队列实现异步秒杀" class="headerlink" title="Redis消息队列实现异步秒杀"></a>Redis消息队列实现异步秒杀</h1><h2 id="消息队列"><a href="#消息队列" class="headerlink" title="消息队列"></a>消息队列</h2><p>消息队列（Message Queue），字面意思就是存放消息的队列。最简单的消息队列模型包括3个角色：<br>消息队列：存储和管理消息，也被称为消息代理（Message Broker）<br>生产者：发送消息到消息队列<br>消费者：从消息队列获取消息并处理消息</p>
+<p>Redis提供了三种不同的方式来实现消息队列：<br>list结构：基于List结构模拟消息队列<br>PubSub：基本的点对点消息模型<br>Stream：比较完善的消息队列模型</p>
+<p>生产者 → Message Queue → 消费者<br>生产者做的事：判断秒杀时间和库存、校验一人一单、发送优惠券id和用户id到消息队列<br>消费者做的事：接收消息，完成下单</p>
+<h2 id="基于List结构模拟消息队列"><a href="#基于List结构模拟消息队列" class="headerlink" title="基于List结构模拟消息队列"></a>基于List结构模拟消息队列</h2><p>List数据结构是一个双向链表，很容易模拟出队列效果。<br>队列是入口和出口不在一边，因此可以利用：LPUSH结合RPOP、或者RPUSH结合LPOP来实现。<br>不过要注意的是，当队列中没有消息时RPOP或LPOP操作会返回null，并不像JVM的阻塞队列那样会阻塞并等待消息。因此这里应该使用BRPOP或者BLPOP来实现阻塞效果。</p>
+<p>生产者 –LPUSH msg2–&gt; Message Queue –RPOP msg1–&gt; 消费者</p>
+<p>优点：<br>利用Redis存储，不受限于JVM内存上限<br>基于Redis的持久化机制，数据安全性有保证<br>可以满足消息有序性<br>缺点：<br>无法避免消息丢失<br>只支持单消费者</p>
+<h2 id="基于PubSub的消息队列"><a href="#基于PubSub的消息队列" class="headerlink" title="基于PubSub的消息队列"></a>基于PubSub的消息队列</h2><p>PubSub（发布订阅）是Redis2.0版本引入的消息传递模型。顾名思义，消费者可以订阅一个或多个channel，生产者向对应channel发送消息后，所有订阅者都能收到相关消息。<br>SUBSCRIBE channel [channel]：订阅一个或多个频道<br>PUBLISH channel msg：向一个频道发送消息<br>PSUBSCRIBE pattern [pattern]：订阅与pattern格式匹配的所有频道</p>
+<p>生产者 –publish order.queue msg1–&gt; Message Queue –&gt; 消费者（subscribe order.queue）<br>Message Queue –&gt; 消费者（psubscribe order.*）</p>
+<p>优点：<br>采用发布订阅模型，支持多生产、多消费<br>缺点：<br>不支持数据持久化<br>无法避免消息丢失<br>消息堆积有上限，超出时数据丢失</p>
+<h2 id="基于Stream的消息队列"><a href="#基于Stream的消息队列" class="headerlink" title="基于Stream的消息队列"></a>基于Stream的消息队列</h2><p>Stream是Redis 5.0引入的一种新数据类型，可以实现一个功能非常完善的消息队列。<br>发送消息的命令：<br>XADD key [NOMKSTREAM] [MAXLEN|MINID [&#x3D;|~] threshold [LIMIT count]] &lt;*|id&gt; field value [field value …]<br>参数说明：<br>消息的id，*代表由Redis自动生成，格式是”时间戳-递增数字”，例如”1644804662707-0”<br>如果队列不存在，是否自动创建队列，默认自动创建<br>设置消息队列的最大消息数量<br>发送到队列中的消息，称为Entry，格式就是多个key-value键值对</p>
+<h3 id="基于Stream的消息队列-XREAD"><a href="#基于Stream的消息队列-XREAD" class="headerlink" title="基于Stream的消息队列-XREAD"></a>基于Stream的消息队列-XREAD</h3><p>在业务开发中，可以循环的调用XREAD阻塞方式来查询最新消息，从而实现持续监听队列的效果，伪代码如下：<br>while(true){<br>    &#x2F;&#x2F; 尝试读取队列中的消息，最多阻塞2秒<br>    Object msg &#x3D; redis.execute(“XREAD COUNT 1 BLOCK 2000 STREAMS users $”);<br>    if(msg &#x3D;&#x3D; null){<br>        continue;<br>    }<br>    &#x2F;&#x2F; 处理消息<br>    handleMessage(msg);<br>}</p>
+<p>STREAM类型消息队列的XREAD命令特点：<br>消息可回溯<br>一个消息可以被多个消费者读取<br>可以阻塞读取<br>有消息漏读的风险</p>
+<h3 id="基于Stream的消息队列-消费者组"><a href="#基于Stream的消息队列-消费者组" class="headerlink" title="基于Stream的消息队列-消费者组"></a>基于Stream的消息队列-消费者组</h3><p>消费者组（Consumer Group）：将多个消费者划分到一个组中，监听同一个队列。具备下列特点：<br>消息分流：队列中的消息会分流给组内的不同消费者，而不是重复消费，从而加快消息处理的速度<br>消息标示：消费者组会维护一个标示，记录最后一个被处理的消息，哪怕消费者宕机重启，还会从标示之后读取消息。确保每一个消息都会被消费<br>消息确认：消费者获取消息后，消息处于pending状态，并存入一个pending-list。当处理完成后需要通过XACK来确认消息，标记消息为已处理，才会从pending-list移除。</p>
+<p>创建消费者组：<br>XGROUP CREATE key groupName ID [MKSTREAM]<br>key：队列名称<br>groupName：消费者组名称<br>ID：起始ID标示，$代表队列中最后一个消息，0则代表队列中第一个消息<br>MKSTREAM：队列不存在时自动创建队列</p>
+<p>其它常见命令：<br>删除指定的消费者组:XGROUP DESTORY key groupName<br>给指定的消费者组添加消费者:XGROUP CREATECONSUMER key groupname consumername<br>删除消费者组中的指定消费者:XGROUP DELCONSUMER key groupname consumername</p>
+<p>从消费者组读取消息：<br>XREADGROUP GROUP group consumer [COUNT count] [BLOCK milliseconds] [NOACK] STREAMS key [key …] ID [ID …]<br>group：消费组名称<br>consumer：消费者名称，如果消费者不存在，会自动创建一个消费者<br>count：本次查询的最大数量<br>BLOCK milliseconds：当没有消息时最长等待时间<br>NOACK：无需手动ACK，获取到消息后自动确认<br>STREAMS key：指定队列名称<br>ID：获取消息的起始ID：<br>“&gt;”：从下一个未消费的消息开始<br>其它：根据指定id从pending-list中获取已消费但未确认的消息，例如0，是从pending-list中的第一个消息开始</p>
+<p>消费者监听消息的基本思路：<br>while(true){<br>    &#x2F;&#x2F; 尝试监听队列，使用阻塞模式，最长等待2000毫秒<br>    Object msg &#x3D; redis.call(“XREADGROUP GROUP g1 c1 COUNT 1 BLOCK 2000 STREAMS s1 &gt;”);<br>    if(msg &#x3D;&#x3D; null){ &#x2F;&#x2F; null说明没有消息，继续下一次<br>        continue;<br>    }<br>    try {<br>        &#x2F;&#x2F; 处理消息，完成业务后要ACK<br>        handleMessage(msg);<br>    } catch(Exception e){<br>        while(true){<br>            Object msg &#x3D; redis.call(“XREADGROUP GROUP g1 c1 COUNT 1 STREAMS s1 0”);<br>            if(msg &#x3D;&#x3D; null){ &#x2F;&#x2F; null说明没有异常消息，所有消息都已确认，结束循环<br>                break;<br>            }<br>            try {<br>                &#x2F;&#x2F; 说明有异常消息，再次处理<br>                handleMessage(msg);<br>            } catch(Exception e){<br>                &#x2F;&#x2F; 再次出现异常，记录日志，继续循环<br>                continue;<br>            }<br>        }<br>    }<br>}</p>
+<p>STREAM类型消息队列的XREADGROUP命令特点：<br>消息可回溯<br>可以多消费者争抢消息，加快消费速度<br>可以阻塞读取<br>没有消息漏读的风险<br>有消息确认机制，保证消息至少被消费一次</p>
+<h2 id="Redis三种消息队列对比"><a href="#Redis三种消息队列对比" class="headerlink" title="Redis三种消息队列对比"></a>Redis三种消息队列对比</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>List</th>
+<th>PubSub</th>
+<th>Stream</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>消息持久化</td>
+<td>支持</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>阻塞读取</td>
+<td>支持</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>消息堆积处理</td>
+<td>受限于内存空间，可以利用多消费者加快处理</td>
+<td>受限于消费者缓冲区</td>
+<td>受限于队列长度，可以利用消费者组提高消费速度，减少堆积</td>
+</tr>
+<tr>
+<td>消息确认机制</td>
+<td>不支持</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>消息回溯</td>
+<td>不支持</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+</tbody></table>
+
+    </div>
+    
+    
+<div class="series-nav">
+    <div class="series-nav-head">
+        <span class="series-nav-name">
+            <i class="fa-solid fa-layer-group fa-fw"></i>
+            Redis学习日志
+        </span>
+        <span class="series-progress">
+            12 / 12 章
+        </span>
+    </div>
+    <div class="series-nav-links">
+        
+        <a class="series-nav-link prev" href="/2026/11/29/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day11/">
+            <i class="fa-solid fa-arrow-left fa-fw"></i>
+            <span>
+                <em>上一章</em>
+                <strong>Day11</strong>
+            </span>
+        </a>
+        
+        <details class="series-details series-nav-details">
+            <summary>
+                <i class="fa-solid fa-list-check fa-fw"></i>
+                <span>章节目录</span>
+                <i class="fa-solid fa-chevron-down fa-fw series-chevron"></i>
+            </summary>
+            <ul class="series-chapters">
+                
+                <li class="series-chapter">
+                    <a href="/2026/10/31/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day1/" title="Redis学习-Day1">
+                        <span class="chapter-no">Day1</span>
+                        <span class="chapter-title">Redis学习-Day1</span>
+                        <span class="chapter-date">10/31</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/01/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day2/" title="Redis学习-Day2">
+                        <span class="chapter-no">Day2</span>
+                        <span class="chapter-title">Redis学习-Day2</span>
+                        <span class="chapter-date">11/1</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/02/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day3/" title="Redis学习-Day3">
+                        <span class="chapter-no">Day3</span>
+                        <span class="chapter-title">Redis学习-Day3</span>
+                        <span class="chapter-date">11/2</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/03/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day4/" title="Redis学习-Day4">
+                        <span class="chapter-no">Day4</span>
+                        <span class="chapter-title">Redis学习-Day4</span>
+                        <span class="chapter-date">11/3</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/04/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day5/" title="Redis学习-Day5">
+                        <span class="chapter-no">Day5</span>
+                        <span class="chapter-title">Redis学习-Day5</span>
+                        <span class="chapter-date">11/4</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/05/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day6/" title="Redis学习-Day6">
+                        <span class="chapter-no">Day6</span>
+                        <span class="chapter-title">Redis学习-Day6</span>
+                        <span class="chapter-date">11/5</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/06/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day7/" title="Redis学习-Day7">
+                        <span class="chapter-no">Day7</span>
+                        <span class="chapter-title">Redis学习-Day7</span>
+                        <span class="chapter-date">11/6</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/07/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day8/" title="Redis学习-Day8">
+                        <span class="chapter-no">Day8</span>
+                        <span class="chapter-title">Redis学习-Day8</span>
+                        <span class="chapter-date">11/7</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/16/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day9/" title="Redis学习-Day9">
+                        <span class="chapter-no">Day9</span>
+                        <span class="chapter-title">Redis学习-Day9</span>
+                        <span class="chapter-date">11/16</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/22/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day10/" title="Redis学习-Day10">
+                        <span class="chapter-no">Day10</span>
+                        <span class="chapter-title">Redis学习-Day10</span>
+                        <span class="chapter-date">11/22</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter">
+                    <a href="/2026/11/29/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day11/" title="Redis学习-Day11">
+                        <span class="chapter-no">Day11</span>
+                        <span class="chapter-title">Redis学习-Day11</span>
+                        <span class="chapter-date">11/29</span>
+                    </a>
+                </li>
+                
+                <li class="series-chapter is-current">
+                    <a href="/2026/12/03/Redis%E6%96%87%E6%A1%A3/Redis%E5%AD%A6%E4%B9%A0-Day12/" title="Redis学习-Day12">
+                        <span class="chapter-no">Day12</span>
+                        <span class="chapter-title">Redis学习-Day12</span>
+                        <span class="chapter-date">12/3</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </details>
+        
+        <span class="series-nav-link next disabled">
+            <span>
+                <em>下一章</em>
+                <strong>已经是最新章</strong>
+            </span>
+            <i class="fa-solid fa-arrow-right fa-fw"></i>
+        </span>
+        
+    </div>
+</div>
+
+
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 Yuisuki&#39;s home
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Yuisuki521
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
